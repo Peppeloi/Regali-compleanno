@@ -26,11 +26,7 @@
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -38,30 +34,14 @@
       color: var(--text);
       line-height: 1.5;
       padding: 16px;
-      padding-bottom: 48px;
+      padding-bottom: 64px;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      padding: 20px 12px 24px;
-    }
-
-    header h1 {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+    header { text-align: center; padding: 20px 12px 24px; }
+    header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.98rem; }
 
     .gifts-layout {
       display: grid;
@@ -93,16 +73,8 @@
       position: relative;
     }
 
-    .gift-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-
-    .gift-column:hover .gift-img-wrap img {
-      transform: scale(1.03);
-    }
+    .gift-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+    .gift-column:hover .gift-img-wrap img { transform: scale(1.03); }
 
     .gift-badge {
       position: absolute;
@@ -117,507 +89,152 @@
       backdrop-filter: blur(4px);
     }
 
-    .gift-content {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .gift-content { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .gift-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .gift-title { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+    .gift-subtitle { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+    .gift-price { font-size: 1.3rem; font-weight: 800; color: var(--text); white-space: nowrap; }
 
-    .gift-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .stat-box.highlight-blue { background: #eff6ff; border-color: #bfdbfe; }
+    .stat-box.highlight-purple { background: #f5f3ff; border-color: #ddd6fe; }
+    .stat-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+    .stat-value { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+    .stat-box.highlight-blue .stat-value { color: var(--primary); }
+    .stat-box.highlight-purple .stat-value { color: var(--purple); }
 
-    .gift-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .gift-subtitle {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .gift-price {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    /* Mini stats per regalo */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .stat-box.highlight-blue {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-    }
-
-    .stat-box.highlight-purple {
-      background: #f5f3ff;
-      border-color: #ddd6fe;
-    }
-
-    .stat-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 2px;
-    }
-
-    .stat-value {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .stat-box.highlight-blue .stat-value {
-      color: var(--primary);
-    }
-
-    .stat-box.highlight-purple .stat-value {
-      color: var(--purple);
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .progress-fill.blue {
-      background: linear-gradient(90deg, #2563eb, #16a34a);
-    }
-
-    .progress-fill.purple {
-      background: linear-gradient(90deg, #7c3aed, #16a34a);
-    }
+    .progress-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.35s ease; }
+    .progress-fill.blue { background: linear-gradient(90deg, #2563eb, #16a34a); }
+    .progress-fill.purple { background: linear-gradient(90deg, #7c3aed, #16a34a); }
 
     .quick-sim {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; font-size: 0.85rem; color: var(--muted);
     }
+    .quick-sim input { width: 68px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; font-weight: 700; text-align: center; color: var(--text); font-size: 0.9rem; }
 
-    .quick-sim input {
-      width: 68px;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-weight: 700;
-      text-align: center;
-      color: var(--text);
-      font-size: 0.9rem;
-    }
+    /* Controlli visibili SOLO in modalità admin */
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: flex; }
+    body.is-admin .admin-only-block { display: block; }
+    .admin-only-block { display: none; }
 
-    .add-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    .add-form input[type="text"] {
-      flex: 1;
-      min-width: 0;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.94rem;
-      outline: none;
-    }
-
-    .add-form input[type="text"]:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .add-form input[type="number"] {
-      width: 62px;
-      padding: 10px 6px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.94rem;
-      text-align: center;
-      outline: none;
-    }
+    .add-form { gap: 8px; }
+    .add-form input[type="text"] { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.94rem; outline: none; }
+    .add-form input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .add-form input[type="number"] { width: 62px; padding: 10px 6px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.94rem; text-align: center; outline: none; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border: none; border-radius: 10px; font-size: 0.9rem;
+      font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.1s; text-decoration: none;
     }
+    .btn:active { transform: scale(0.98); }
+    .btn-blue { background: var(--primary); color: #fff; }
+    .btn-blue:hover { background: var(--primary-hover); }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover { background: var(--purple-hover); }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-whatsapp { flex: 1; background: #16a34a; color: #fff; font-size: 0.85rem; padding: 9px 12px; }
+    .btn-whatsapp:hover { background: #15803d; }
+    .btn-ghost { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); font-size: 0.85rem; padding: 9px 12px; }
+    .btn-ghost:hover { color: var(--danger); border-color: #fecaca; background: var(--danger-bg); }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-blue {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-blue:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-purple {
-      background: var(--purple);
-      color: #fff;
-    }
-
-    .btn-purple:hover {
-      background: var(--purple-hover);
-    }
-
-    .actions-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-whatsapp {
-      flex: 1;
-      background: #16a34a;
-      color: #fff;
-      font-size: 0.85rem;
-      padding: 9px 12px;
-    }
-
-    .btn-whatsapp:hover {
-      background: #15803d;
-    }
-
-    .btn-ghost {
-      background: var(--surface-alt);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      padding: 9px 12px;
-    }
-
-    .btn-ghost:hover {
-      color: var(--danger);
-      border-color: #fecaca;
-      background: var(--danger-bg);
-    }
-
-    .participants-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .participants-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .participant-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
     }
+    .participant-item.paid { background: #f0fdf4; border-color: #bbf7d0; }
+    .p-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .p-name { font-weight: 600; font-size: 0.95rem; word-break: break-word; }
+    .p-shares { font-size: 0.78rem; color: var(--muted); }
+    .p-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .p-amount { font-weight: 700; font-size: 0.92rem; }
 
-    .participant-item.paid {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
+    .badge-status {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
     }
+    .badge-status.is-paid { background: var(--success-bg); color: var(--success); border-color: #86efac; }
+    body.is-admin .badge-status { cursor: pointer; }
 
-    .p-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .p-name {
-      font-weight: 600;
-      font-size: 0.95rem;
-      word-break: break-word;
-    }
-
-    .p-shares {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .p-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .p-amount {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .toggle-paid {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .toggle-paid.is-paid {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: #86efac;
-    }
-
-    .btn-del {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 1.05rem;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-    }
-
-    .btn-del:hover {
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
+    .btn-del { background: transparent; border: none; color: var(--muted); font-size: 1.05rem; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+    .btn-del:hover { background: var(--danger-bg); color: var(--danger); }
 
     .empty-state {
-      text-align: center;
-      padding: 18px 12px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      background: var(--surface-alt);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
+      text-align: center; padding: 18px 12px; color: var(--muted); font-size: 0.88rem;
+      background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 10px;
     }
 
-    /* Sezione Tabella Stima Quote */
     .estimate-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      padding: 22px;
-      margin-bottom: 24px;
+      background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+      border: 1px solid var(--border); padding: 22px; margin-bottom: 24px;
     }
+    .estimate-card h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 4px; }
+    .estimate-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+    .col-giuseppe { color: var(--primary); font-weight: 700; }
+    .col-bernardino { color: var(--purple); font-weight: 700; }
+    .col-tot { font-weight: 800; color: var(--text); }
 
-    .estimate-card h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .estimate-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      color: var(--text);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: #f8fafc;
-    }
-
-    .col-giuseppe {
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .col-bernardino {
-      color: var(--purple);
-      font-weight: 700;
-    }
-
-    .col-tot {
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    /* Sezione PayPal */
     .paypal-card {
       background: linear-gradient(135deg, var(--paypal-dark), var(--paypal));
-      color: #ffffff;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 26px 22px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+      color: #ffffff; border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 26px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
-
-    .paypal-card h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    .paypal-card p {
-      font-size: 0.95rem;
-      opacity: 0.92;
-      max-width: 560px;
-    }
-
+    .paypal-card h2 { font-size: 1.35rem; font-weight: 800; }
+    .paypal-card p { font-size: 0.95rem; opacity: 0.92; max-width: 560px; }
     .paypal-email-box {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 10px;
-      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px; padding: 10px 18px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      font-size: 1rem; font-weight: 700;
     }
+    .paypal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 4px; }
+    .btn-paypal-white { background: #ffffff; color: var(--paypal-dark); font-weight: 700; padding: 12px 20px; }
+    .btn-paypal-white:hover { background: #f1f5f9; }
+    .btn-paypal-outline { background: transparent; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.65); padding: 12px 20px; }
+    .btn-paypal-outline:hover { background: rgba(255, 255, 255, 0.12); }
 
-    .paypal-actions {
+    .admin-bar {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 90;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 4px;
+      gap: 8px;
     }
-
-    .btn-paypal-white {
-      background: #ffffff;
-      color: var(--paypal-dark);
-      font-weight: 700;
-      padding: 12px 20px;
-    }
-
-    .btn-paypal-white:hover {
-      background: #f1f5f9;
-    }
-
-    .btn-paypal-outline {
-      background: transparent;
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      padding: 12px 20px;
-    }
-
-    .btn-paypal-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
+    .admin-toggle-btn {
+      background: #0f172a; color: #fff; border: none; border-radius: 999px;
+      padding: 9px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      opacity: 0;
-      transition: all 0.25s ease;
-      z-index: 100;
-      pointer-events: none;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 600; opacity: 0; transition: all 0.25s ease; z-index: 100; pointer-events: none;
     }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 26px;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 26px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>🎁 Raccolta Regali</h1>
-      <p>Due raccolte indipendenti con quote e partecipanti separati per <strong>Giuseppe Spera</strong> e <strong>Bernardino</strong></p>
+      <p>Stato aggiornato e calcolo quote per <strong>Giuseppe Spera</strong> e <strong>Bernardino</strong></p>
     </header>
 
     <main class="gifts-layout">
@@ -642,28 +259,14 @@
           </div>
 
           <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-label">Quote</div>
-              <div class="stat-value" id="g-shares">0</div>
-            </div>
-            <div class="stat-box highlight-blue">
-              <div class="stat-label">A testa</div>
-              <div class="stat-value" id="g-per-person">0,00 €</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Raccolti</div>
-              <div class="stat-value" id="g-collected">0,00 €</div>
-            </div>
+            <div class="stat-box"><div class="stat-label">Quote</div><div class="stat-value" id="g-shares">0</div></div>
+            <div class="stat-box highlight-blue"><div class="stat-label">A testa</div><div class="stat-value" id="g-per-person">0,00 €</div></div>
+            <div class="stat-box"><div class="stat-label">Raccolti</div><div class="stat-value" id="g-collected">0,00 €</div></div>
           </div>
 
           <div>
-            <div class="progress-header">
-              <span>Avanzamento pagamenti</span>
-              <span id="g-pct">0%</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill blue" id="g-fill"></div>
-            </div>
+            <div class="progress-header"><span>Avanzamento pagamenti</span><span id="g-pct">0%</span></div>
+            <div class="progress-track"><div class="progress-fill blue" id="g-fill"></div></div>
           </div>
 
           <div class="quick-sim">
@@ -671,18 +274,18 @@
             <input type="number" id="g-sim" min="1" max="200" placeholder="Es. 10" />
           </div>
 
-          <form class="add-form" id="g-form">
+          <form class="add-form admin-only" id="g-form">
             <input type="text" id="g-name" placeholder="Nome partecipante..." required />
             <input type="number" id="g-qty" min="1" max="20" value="1" title="Numero quote" />
             <button type="submit" class="btn btn-blue">+ Aggiungi</button>
           </form>
 
           <ul class="participants-list" id="g-list"></ul>
-          <div class="empty-state" id="g-empty">Nessun partecipante per Giuseppe.</div>
+          <div class="empty-state" id="g-empty">Nessun partecipante inserito al momento.</div>
 
           <div class="actions-row">
             <button class="btn btn-whatsapp" id="g-copy">📋 Copia riepilogo WhatsApp</button>
-            <button class="btn btn-ghost" id="g-reset">Svuota</button>
+            <button class="btn btn-ghost admin-only" id="g-reset">Svuota</button>
           </div>
         </div>
       </section>
@@ -691,10 +294,11 @@
       <section class="gift-column" id="card-bernardino">
         <div class="gift-img-wrap">
           <span class="gift-badge">Per Bernardino</span>
+          <!-- Se carichi quest3.jpg su GitHub verrà usata subito; altrimenti prova il fallback online -->
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Meta_Quest_3.png/640px-Meta_Quest_3.png"
+            src="quest3.jpg"
             alt="Meta Quest 3"
-            onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;text-align:center;color:#64748b;padding:16px;&quot;><div style=&quot;font-size:2.5rem;&quot;>🥽</div><strong>Meta Quest 3</strong></div>';"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://cdn.mos.cms.futurecdn.net/6R2qX5G2bV3kM7zK5j6n5X-1200-80.jpg';}else{this.style.display='none';this.parentElement.innerHTML+='<div style=&quot;text-align:center;color:#64748b;padding:16px;&quot;><div style=&quot;font-size:2.5rem;&quot;>🥽</div><strong>Meta Quest 3</strong></div>';}"
           />
         </div>
 
@@ -708,28 +312,14 @@
           </div>
 
           <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-label">Quote</div>
-              <div class="stat-value" id="b-shares">0</div>
-            </div>
-            <div class="stat-box highlight-purple">
-              <div class="stat-label">A testa</div>
-              <div class="stat-value" id="b-per-person">0,00 €</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Raccolti</div>
-              <div class="stat-value" id="b-collected">0,00 €</div>
-            </div>
+            <div class="stat-box"><div class="stat-label">Quote</div><div class="stat-value" id="b-shares">0</div></div>
+            <div class="stat-box highlight-purple"><div class="stat-label">A testa</div><div class="stat-value" id="b-per-person">0,00 €</div></div>
+            <div class="stat-box"><div class="stat-label">Raccolti</div><div class="stat-value" id="b-collected">0,00 €</div></div>
           </div>
 
           <div>
-            <div class="progress-header">
-              <span>Avanzamento pagamenti</span>
-              <span id="b-pct">0%</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill purple" id="b-fill"></div>
-            </div>
+            <div class="progress-header"><span>Avanzamento pagamenti</span><span id="b-pct">0%</span></div>
+            <div class="progress-track"><div class="progress-fill purple" id="b-fill"></div></div>
           </div>
 
           <div class="quick-sim">
@@ -737,27 +327,27 @@
             <input type="number" id="b-sim" min="1" max="200" placeholder="Es. 10" />
           </div>
 
-          <form class="add-form" id="b-form">
+          <form class="add-form admin-only" id="b-form">
             <input type="text" id="b-name" placeholder="Nome partecipante..." required />
             <input type="number" id="b-qty" min="1" max="20" value="1" title="Numero quote" />
             <button type="submit" class="btn btn-purple">+ Aggiungi</button>
           </form>
 
           <ul class="participants-list" id="b-list"></ul>
-          <div class="empty-state" id="b-empty">Nessun partecipante per Bernardino.</div>
+          <div class="empty-state" id="b-empty">Nessun partecipante inserito al momento.</div>
 
           <div class="actions-row">
             <button class="btn btn-whatsapp" id="b-copy">📋 Copia riepilogo WhatsApp</button>
-            <button class="btn btn-ghost" id="b-reset">Svuota</button>
+            <button class="btn btn-ghost admin-only" id="b-reset">Svuota</button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Tabella stima quote per numero di persone -->
+    <!-- Tabella stima quote -->
     <section class="estimate-card">
       <h2>📊 Stima quote a testa per numero di persone</h2>
-      <p>Tabella rapida per vedere subito quanto verrebbe a testa per ciascun regalo (o per entrambi insieme) in base a quanti partecipano.</p>
+      <p>Tabella rapida per vedere quanto verrebbe a testa per ciascun regalo (o per entrambi insieme) in base a quanti partecipano.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -777,79 +367,68 @@
     <section class="paypal-card">
       <h2>💳 Dove versare la quota (PayPal)</h2>
       <p>Quando vuoi inviare la tua quota, usa questo indirizzo PayPal (scegliendo <strong>"Invia denaro a un amico"</strong> per evitare commissioni) e scrivi nelle note per chi stai partecipando.</p>
-      <div class="paypal-email-box" id="paypal-email">loiaconogiuseppe@outlook.com</div>
+      <div class="paypal-email-box">loiaconogiuseppe@outlook.com</div>
       <div class="paypal-actions">
-        <a class="btn btn-paypal-white" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener noreferrer">
-          ↗ Apri PayPal
-        </a>
-        <button class="btn btn-paypal-outline" id="btn-copy-paypal">
-          📋 Copia email PayPal
-        </button>
+        <a class="btn btn-paypal-white" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener noreferrer">↗ Apri PayPal</a>
+        <button class="btn btn-paypal-outline" id="btn-copy-paypal">📋 Copia email PayPal</button>
       </div>
     </section>
 
     <footer>
-      Le due liste sono indipendenti e salvate automaticamente in locale su questo browser.
+      Pagina in sola lettura: le modifiche alla lista vengono gestite solo dall'organizzatore.
     </footer>
+  </div>
+
+  <!-- Barra Admin in basso a destra -->
+  <div class="admin-bar">
+    <button class="admin-toggle-btn admin-only" id="btn-export-json" style="background:#16a34a;">💾 Copia dati per GitHub</button>
+    <button class="admin-toggle-btn" id="btn-admin-toggle">🔒 Area Admin</button>
   </div>
 
   <div class="toast" id="toast">Copiato!</div>
 
   <script>
-    const STORAGE_KEY = "raccolta_regali_indipendenti_v3";
+    // ============================================================
+    // 1. IMPOSTA QUI IL TUO PIN ADMIN (cambialo con quello che vuoi)
+    // ============================================================
+    const ADMIN_PIN = "1234";
 
-    const gifts = {
-      g: {
-        title: "Bambu Lab P2S",
-        person: "Giuseppe Spera",
-        cost: 639,
-        prefix: "g"
-      },
-      b: {
-        title: "Meta Quest 3",
-        person: "Bernardino",
-        cost: 619,
-        prefix: "b"
-      }
+    // ============================================================
+    // 2. DATI UFFICIALI VISIBILI A TUTTI
+    //    Per aggiornare la pagina per tutti:
+    //    entra in Area Admin -> modifica -> premi "Copia dati per GitHub"
+    //    e incolla qui sotto sostituendo DATI_UFFICIALI.
+    // ============================================================
+    const DATI_UFFICIALI = {
+      g: [
+        // Esempio: { "name": "Marco Rossi", "shares": 1, "paid": true }
+      ],
+      b: [
+        // Esempio: { "name": "Luca Bianchi", "shares": 1, "paid": false }
+      ]
     };
 
-    let state = { g: [], b: [] };
+    const gifts = {
+      g: { title: "Bambu Lab P2S", person: "Giuseppe Spera", cost: 639, prefix: "g" },
+      b: { title: "Meta Quest 3", person: "Bernardino", cost: 619, prefix: "b" }
+    };
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.g = Array.isArray(parsed.g) ? parsed.g : [];
-          state.b = Array.isArray(parsed.b) ? parsed.b : [];
-        }
-      } catch (e) {
-        state = { g: [], b: [] };
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    let isAdmin = false;
+    let state = JSON.parse(JSON.stringify(DATI_UFFICIALI));
 
     function fmt(val) {
-      return val.toLocaleString("it-IT", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      }) + " €";
+      return val.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
+      return str.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(() => t.classList.remove("show"), 2500);
     }
 
     function renderEstimateTable() {
@@ -903,10 +482,10 @@
             </div>
             <div class="p-actions">
               <span class="p-amount">${fmt(amount)}</span>
-              <button class="toggle-paid ${item.paid ? "is-paid" : ""}" data-key="${key}" data-idx="${idx}">
+              <span class="badge-status ${item.paid ? "is-paid" : ""}" data-key="${key}" data-idx="${idx}">
                 ${item.paid ? "✓ Pagato" : "Da pagare"}
-              </button>
-              <button class="btn-del" data-key="${key}" data-del="${idx}" title="Rimuovi">✕</button>
+              </span>
+              <button class="btn-del admin-only" data-key="${key}" data-del="${idx}" title="Rimuovi">✕</button>
             </div>
           `;
           ul.appendChild(li);
@@ -920,6 +499,7 @@
 
       document.getElementById(`${p}-form`).addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!isAdmin) return;
         const nameInput = document.getElementById(`${p}-name`);
         const qtyInput = document.getElementById(`${p}-qty`);
         const name = nameInput.value.trim();
@@ -929,18 +509,17 @@
         state[key].push({ name, shares, paid: false });
         nameInput.value = "";
         qtyInput.value = "1";
-        saveState();
         renderGift(key);
       });
 
       document.getElementById(`${p}-sim`).addEventListener("input", () => renderGift(key));
 
       document.getElementById(`${p}-list`).addEventListener("click", (e) => {
+        if (!isAdmin) return;
         const toggleBtn = e.target.closest("[data-idx]");
         if (toggleBtn) {
           const idx = parseInt(toggleBtn.getAttribute("data-idx"), 10);
           state[key][idx].paid = !state[key][idx].paid;
-          saveState();
           renderGift(key);
           return;
         }
@@ -948,16 +527,14 @@
         if (delBtn) {
           const idx = parseInt(delBtn.getAttribute("data-del"), 10);
           state[key].splice(idx, 1);
-          saveState();
           renderGift(key);
         }
       });
 
       document.getElementById(`${p}-reset`).addEventListener("click", () => {
-        if (state[key].length === 0) return;
+        if (!isAdmin || state[key].length === 0) return;
         if (confirm(`Vuoi svuotare la lista per ${cfg.person}?`)) {
           state[key] = [];
-          saveState();
           renderGift(key);
         }
       });
@@ -967,19 +544,10 @@
         const simVal = parseInt(document.getElementById(`${p}-sim`).value, 10);
         const listShares = list.reduce((sum, item) => sum + (item.shares || 1), 0);
         const activeShares = listShares > 0 ? listShares : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
-
-        if (activeShares === 0) {
-          showToast("Aggiungi prima almeno un partecipante o un numero!");
-          return;
-        }
+        if (activeShares === 0) { showToast("Inserisci prima un numero di persone!"); return; }
 
         const perPerson = cfg.cost / activeShares;
-        let text = `🎁 *Regalo per ${cfg.person}* (${cfg.title})\n`;
-        text += `Totale: *${fmt(cfg.cost)}*\n`;
-        text += `Quote totali: *${activeShares}*\n`;
-        text += `💰 *Quota a testa: ${fmt(perPerson)}*\n`;
-        text += `💳 PayPal: loiaconogiuseppe@outlook.com\n`;
-
+        let text = `🎁 *Regalo per ${cfg.person}* (${cfg.title})\nTotale: *${fmt(cfg.cost)}*\nQuote totali: *${activeShares}*\n💰 *Quota a testa: ${fmt(perPerson)}*\n💳 PayPal: loiaconogiuseppe@outlook.com\n`;
         if (list.length > 0) {
           text += `\n*Partecipanti:*\n`;
           list.forEach(item => {
@@ -988,24 +556,40 @@
             text += `• ${item.name}${q} — ${status}\n`;
           });
         }
-
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(`Riepilogo per ${cfg.person} copiato!`);
-        }).catch(() => {
-          showToast("Impossibile copiare automaticamente.");
-        });
+        navigator.clipboard.writeText(text).then(() => showToast(`Riepilogo per ${cfg.person} copiato!`));
       });
     }
 
-    document.getElementById("btn-copy-paypal").addEventListener("click", () => {
-      navigator.clipboard.writeText("loiaconogiuseppe@outlook.com").then(() => {
-        showToast("Email PayPal copiata!");
-      }).catch(() => {
-        showToast("Impossibile copiare automaticamente.");
+    document.getElementById("btn-admin-toggle").addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        document.body.classList.remove("is-admin");
+        document.getElementById("btn-admin-toggle").textContent = "🔒 Area Admin";
+        showToast("Uscito dalla modalità Admin");
+        return;
+      }
+      const pin = prompt("Inserisci il PIN Admin:");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        document.body.classList.add("is-admin");
+        document.getElementById("btn-admin-toggle").textContent = "🔓 Esci da Admin";
+        showToast("Modalità Admin attiva");
+      } else if (pin !== null) {
+        showToast("PIN errato");
+      }
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const snippet = `const DATI_UFFICIALI = ${JSON.stringify(state, null, 2)};`;
+      navigator.clipboard.writeText(snippet).then(() => {
+        showToast("Copiato! Incollalo al posto di DATI_UFFICIALI in index.html");
       });
     });
 
-    loadState();
+    document.getElementById("btn-copy-paypal").addEventListener("click", () => {
+      navigator.clipboard.writeText("loiaconogiuseppe@outlook.com").then(() => showToast("Email PayPal copiata!"));
+    });
+
     renderEstimateTable();
     bindGift("g");
     bindGift("b");
