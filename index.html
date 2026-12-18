@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raccolta Regali — Giuseppe &amp; Bernardino</title>
+  <title>Raccolta Regali — Giuseppe Spera &amp; Bernardino</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -14,10 +14,14 @@
       --border: #e2e8f0;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --purple: #7c3aed;
+      --purple-hover: #6d28d9;
       --success: #16a34a;
       --success-bg: #dcfce7;
       --danger: #dc2626;
       --danger-bg: #fee2e2;
+      --paypal: #0070ba;
+      --paypal-dark: #003087;
       --radius: 16px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
@@ -38,7 +42,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -59,27 +63,27 @@
       font-size: 0.98rem;
     }
 
-    /* Gift Cards */
-    .gifts-grid {
+    .gifts-layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 24px;
     }
 
-    .gift-card {
+    .gift-column {
       background: var(--surface);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      overflow: hidden;
       border: 1px solid var(--border);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
     .gift-img-wrap {
       width: 100%;
-      height: 220px;
+      height: 230px;
       background: #ffffff;
       display: flex;
       align-items: center;
@@ -96,7 +100,7 @@
       transition: transform 0.3s ease;
     }
 
-    .gift-card:hover .gift-img-wrap img {
+    .gift-column:hover .gift-img-wrap img {
       transform: scale(1.03);
     }
 
@@ -104,117 +108,107 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       backdrop-filter: blur(4px);
     }
 
-    .gift-body {
-      padding: 18px;
+    .gift-content {
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      flex: 1;
+      gap: 16px;
+    }
+
+    .gift-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .gift-title {
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.2;
     }
 
     .gift-subtitle {
       font-size: 0.9rem;
       color: var(--muted);
-    }
-
-    .gift-price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-top: 10px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+      margin-top: 2px;
     }
 
     .gift-price {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--text);
+      white-space: nowrap;
     }
 
-    .gift-share {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: #eff6ff;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    /* Summary Dashboard */
-    .summary-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      padding: 20px;
-      margin-bottom: 22px;
-    }
-
+    /* Mini stats per regalo */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
 
     .stat-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 10px 8px;
       text-align: center;
     }
 
-    .stat-box.highlight {
+    .stat-box.highlight-blue {
       background: #eff6ff;
       border-color: #bfdbfe;
     }
 
+    .stat-box.highlight-purple {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+    }
+
     .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
     }
 
     .stat-value {
-      font-size: 1.45rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--text);
     }
 
-    .stat-box.highlight .stat-value {
+    .stat-box.highlight-blue .stat-value {
       color: var(--primary);
+    }
+
+    .stat-box.highlight-purple .stat-value {
+      color: var(--purple);
     }
 
     .progress-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 6px;
     }
 
     .progress-track {
       width: 100%;
-      height: 12px;
+      height: 10px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -223,49 +217,56 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #2563eb, #16a34a);
       border-radius: 999px;
       transition: width 0.35s ease;
     }
 
-    /* Controls & Participants */
-    .panel {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      padding: 20px;
+    .progress-fill.blue {
+      background: linear-gradient(90deg, #2563eb, #16a34a);
     }
 
-    .panel-header {
+    .progress-fill.purple {
+      background: linear-gradient(90deg, #7c3aed, #16a34a);
+    }
+
+    .quick-sim {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
-    .panel-header h2 {
-      font-size: 1.2rem;
+    .quick-sim input {
+      width: 68px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      font-size: 0.9rem;
     }
 
     .add-form {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
     }
 
     .add-form input[type="text"] {
-      flex: 1 1 220px;
-      padding: 12px 14px;
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .add-form input[type="text"]:focus {
@@ -274,11 +275,11 @@
     }
 
     .add-form input[type="number"] {
-      width: 90px;
-      padding: 12px 10px;
+      width: 62px;
+      padding: 10px 6px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       text-align: center;
       outline: none;
     }
@@ -288,33 +289,50 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 12px 18px;
+      padding: 10px 14px;
       border: none;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
-    .btn-primary {
+    .btn-blue {
       background: var(--primary);
       color: #fff;
     }
 
-    .btn-primary:hover {
+    .btn-blue:hover {
       background: var(--primary-hover);
     }
 
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn-purple:hover {
+      background: var(--purple-hover);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .btn-whatsapp {
+      flex: 1;
       background: #16a34a;
       color: #fff;
-      padding: 9px 14px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      padding: 9px 12px;
     }
 
     .btn-whatsapp:hover {
@@ -325,8 +343,8 @@
       background: var(--surface-alt);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 9px 14px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      padding: 9px 12px;
     }
 
     .btn-ghost:hover {
@@ -335,47 +353,22 @@
       background: var(--danger-bg);
     }
 
-    .quick-sim {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .quick-sim input {
-      width: 72px;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-weight: 700;
-      text-align: center;
-      color: var(--text);
-    }
-
     .participants-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .participant-item {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 8px;
+      padding: 10px 12px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
     }
 
     .participant-item.paid {
@@ -385,43 +378,40 @@
 
     .p-info {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1 1 180px;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
     }
 
     .p-name {
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      word-break: break-word;
     }
 
     .p-shares {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      background: #e2e8f0;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .p-amount {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-      margin-right: 6px;
     }
 
     .p-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .p-amount {
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
     .toggle-paid {
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -436,10 +426,10 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 8px;
+      padding: 4px 6px;
+      border-radius: 6px;
     }
 
     .btn-del:hover {
@@ -449,9 +439,148 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 18px 12px;
       color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    /* Sezione Tabella Stima Quote */
+    .estimate-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .estimate-card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .estimate-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .col-giuseppe {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .col-bernardino {
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .col-tot {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Sezione PayPal */
+    .paypal-card {
+      background: linear-gradient(135deg, var(--paypal-dark), var(--paypal));
+      color: #ffffff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .paypal-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .paypal-card p {
       font-size: 0.95rem;
+      opacity: 0.92;
+      max-width: 560px;
+    }
+
+    .paypal-email-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .paypal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .btn-paypal-white {
+      background: #ffffff;
+      color: var(--paypal-dark);
+      font-weight: 700;
+      padding: 12px 20px;
+    }
+
+    .btn-paypal-white:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-paypal-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      padding: 12px 20px;
+    }
+
+    .btn-paypal-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .toast {
@@ -488,12 +617,12 @@
   <div class="container">
     <header>
       <h1>🎁 Raccolta Regali</h1>
-      <p>Calcolo automatico delle quote in tempo reale per <strong>Giuseppe Spera</strong> e <strong>Bernardino</strong></p>
+      <p>Due raccolte indipendenti con quote e partecipanti separati per <strong>Giuseppe Spera</strong> e <strong>Bernardino</strong></p>
     </header>
 
-    <!-- Cards Regali con foto reali -->
-    <section class="gifts-grid">
-      <article class="gift-card">
+    <main class="gifts-layout">
+      <!-- REGALO 1: GIUSEPPE SPERA -->
+      <section class="gift-column" id="card-giuseppe">
         <div class="gift-img-wrap">
           <span class="gift-badge">Per Giuseppe Spera</span>
           <img
@@ -502,120 +631,205 @@
             onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;text-align:center;color:#64748b;padding:16px;&quot;><div style=&quot;font-size:2.5rem;&quot;>🖨️</div><strong>Bambu Lab P2S</strong></div>';"
           />
         </div>
-        <div class="gift-body">
-          <div class="gift-title">Bambu Lab P2S</div>
-          <div class="gift-subtitle">Regalo per Giuseppe Spera</div>
-          <div class="gift-price-row">
-            <span class="gift-price">639,00 €</span>
-            <span class="gift-share" id="share-giuseppe">— / persona</span>
+
+        <div class="gift-content">
+          <div class="gift-header">
+            <div>
+              <div class="gift-title">Bambu Lab P2S</div>
+              <div class="gift-subtitle">Regalo per Giuseppe Spera</div>
+            </div>
+            <div class="gift-price">639,00 €</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Quote</div>
+              <div class="stat-value" id="g-shares">0</div>
+            </div>
+            <div class="stat-box highlight-blue">
+              <div class="stat-label">A testa</div>
+              <div class="stat-value" id="g-per-person">0,00 €</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Raccolti</div>
+              <div class="stat-value" id="g-collected">0,00 €</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="progress-header">
+              <span>Avanzamento pagamenti</span>
+              <span id="g-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill blue" id="g-fill"></div>
+            </div>
+          </div>
+
+          <div class="quick-sim">
+            <span>⚡ <strong>Simula in quanti siete:</strong></span>
+            <input type="number" id="g-sim" min="1" max="200" placeholder="Es. 10" />
+          </div>
+
+          <form class="add-form" id="g-form">
+            <input type="text" id="g-name" placeholder="Nome partecipante..." required />
+            <input type="number" id="g-qty" min="1" max="20" value="1" title="Numero quote" />
+            <button type="submit" class="btn btn-blue">+ Aggiungi</button>
+          </form>
+
+          <ul class="participants-list" id="g-list"></ul>
+          <div class="empty-state" id="g-empty">Nessun partecipante per Giuseppe.</div>
+
+          <div class="actions-row">
+            <button class="btn btn-whatsapp" id="g-copy">📋 Copia riepilogo WhatsApp</button>
+            <button class="btn btn-ghost" id="g-reset">Svuota</button>
           </div>
         </div>
-      </article>
+      </section>
 
-      <article class="gift-card">
+      <!-- REGALO 2: BERNARDINO -->
+      <section class="gift-column" id="card-bernardino">
         <div class="gift-img-wrap">
           <span class="gift-badge">Per Bernardino</span>
           <img
-            src="https://matts-digital.com/139-large_default/meta-quest-3-512-gb.jpg"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Meta_Quest_3.png/640px-Meta_Quest_3.png"
             alt="Meta Quest 3"
             onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;text-align:center;color:#64748b;padding:16px;&quot;><div style=&quot;font-size:2.5rem;&quot;>🥽</div><strong>Meta Quest 3</strong></div>';"
           />
         </div>
-        <div class="gift-body">
-          <div class="gift-title">Meta Quest 3</div>
-          <div class="gift-subtitle">Regalo per Bernardino</div>
-          <div class="gift-price-row">
-            <span class="gift-price">619,00 €</span>
-            <span class="gift-share" id="share-bernardino">— / persona</span>
+
+        <div class="gift-content">
+          <div class="gift-header">
+            <div>
+              <div class="gift-title">Meta Quest 3</div>
+              <div class="gift-subtitle">Regalo per Bernardino</div>
+            </div>
+            <div class="gift-price">619,00 €</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Quote</div>
+              <div class="stat-value" id="b-shares">0</div>
+            </div>
+            <div class="stat-box highlight-purple">
+              <div class="stat-label">A testa</div>
+              <div class="stat-value" id="b-per-person">0,00 €</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Raccolti</div>
+              <div class="stat-value" id="b-collected">0,00 €</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="progress-header">
+              <span>Avanzamento pagamenti</span>
+              <span id="b-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill purple" id="b-fill"></div>
+            </div>
+          </div>
+
+          <div class="quick-sim">
+            <span>⚡ <strong>Simula in quanti siete:</strong></span>
+            <input type="number" id="b-sim" min="1" max="200" placeholder="Es. 10" />
+          </div>
+
+          <form class="add-form" id="b-form">
+            <input type="text" id="b-name" placeholder="Nome partecipante..." required />
+            <input type="number" id="b-qty" min="1" max="20" value="1" title="Numero quote" />
+            <button type="submit" class="btn btn-purple">+ Aggiungi</button>
+          </form>
+
+          <ul class="participants-list" id="b-list"></ul>
+          <div class="empty-state" id="b-empty">Nessun partecipante per Bernardino.</div>
+
+          <div class="actions-row">
+            <button class="btn btn-whatsapp" id="b-copy">📋 Copia riepilogo WhatsApp</button>
+            <button class="btn btn-ghost" id="b-reset">Svuota</button>
           </div>
         </div>
-      </article>
-    </section>
+      </section>
+    </main>
 
-    <!-- Riepilogo Totali -->
-    <section class="summary-card">
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Totale Regali</div>
-          <div class="stat-value" id="total-cost">1.258,00 €</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Quote Totali</div>
-          <div class="stat-value" id="total-shares">0</div>
-        </div>
-        <div class="stat-box highlight">
-          <div class="stat-label">Quota a Testa</div>
-          <div class="stat-value" id="per-person">0,00 €</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Raccolti Finora</div>
-          <div class="stat-value" id="collected-amount">0,00 €</div>
-        </div>
-      </div>
-
-      <div class="progress-header">
-        <span>Avanzamento pagamenti</span>
-        <span id="progress-label">0%</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
+    <!-- Tabella stima quote per numero di persone -->
+    <section class="estimate-card">
+      <h2>📊 Stima quote a testa per numero di persone</h2>
+      <p>Tabella rapida per vedere subito quanto verrebbe a testa per ciascun regalo (o per entrambi insieme) in base a quanti partecipano.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Partecipanti</th>
+              <th>Giuseppe Spera (639 €)</th>
+              <th>Bernardino (619 €)</th>
+              <th>Entrambi (1.258 €)</th>
+            </tr>
+          </thead>
+          <tbody id="estimate-tbody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Gestione Partecipanti -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>👥 Partecipanti</h2>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-whatsapp" id="btn-copy">📋 Copia riepilogo WhatsApp</button>
-          <button class="btn btn-ghost" id="btn-reset">Svuota lista</button>
-        </div>
-      </div>
-
-      <div class="quick-sim">
-        <span>⚡ <strong>Simulazione rapida:</strong> se non vuoi inserire i nomi, in quanti siete?</span>
-        <input type="number" id="sim-count" min="1" max="200" placeholder="Es. 10" />
-        <span id="sim-note">(lascia vuoto per usare la lista nomi qui sotto)</span>
-      </div>
-
-      <form class="add-form" id="add-form">
-        <input type="text" id="p-name" placeholder="Nome partecipante (es. Marco Rossi)" required />
-        <input type="number" id="p-shares" min="1" max="20" value="1" title="Numero di quote" />
-        <button type="submit" class="btn btn-primary">+ Aggiungi</button>
-      </form>
-
-      <ul class="participants-list" id="participants-list"></ul>
-      <div class="empty-state" id="empty-state">
-        Nessun partecipante inserito. Aggiungi i nomi qui sopra oppure usa la simulazione rapida per vedere la quota a testa.
+    <!-- Sezione PayPal -->
+    <section class="paypal-card">
+      <h2>💳 Dove versare la quota (PayPal)</h2>
+      <p>Quando vuoi inviare la tua quota, usa questo indirizzo PayPal (scegliendo <strong>"Invia denaro a un amico"</strong> per evitare commissioni) e scrivi nelle note per chi stai partecipando.</p>
+      <div class="paypal-email-box" id="paypal-email">loiaconogiuseppe@outlook.com</div>
+      <div class="paypal-actions">
+        <a class="btn btn-paypal-white" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener noreferrer">
+          ↗ Apri PayPal
+        </a>
+        <button class="btn btn-paypal-outline" id="btn-copy-paypal">
+          📋 Copia email PayPal
+        </button>
       </div>
     </section>
 
     <footer>
-      I dati vengono salvati automaticamente in locale su questo browser.
+      Le due liste sono indipendenti e salvate automaticamente in locale su questo browser.
     </footer>
   </div>
 
-  <div class="toast" id="toast">Riepilogo copiato!</div>
+  <div class="toast" id="toast">Copiato!</div>
 
   <script>
-    const GIFT_GIUSEPPE = 639;
-    const GIFT_BERNARDINO = 619;
-    const TOTAL_COST = GIFT_GIUSEPPE + GIFT_BERNARDINO;
-    const STORAGE_KEY = "raccolta_regali_giuseppe_bernardino_v1";
+    const STORAGE_KEY = "raccolta_regali_indipendenti_v3";
 
-    let participants = [];
+    const gifts = {
+      g: {
+        title: "Bambu Lab P2S",
+        person: "Giuseppe Spera",
+        cost: 639,
+        prefix: "g"
+      },
+      b: {
+        title: "Meta Quest 3",
+        person: "Bernardino",
+        cost: 619,
+        prefix: "b"
+      }
+    };
 
-    function loadData() {
+    let state = { g: [], b: [] };
+
+    function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) participants = JSON.parse(saved);
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.g = Array.isArray(parsed.g) ? parsed.g : [];
+          state.b = Array.isArray(parsed.b) ? parsed.b : [];
+        }
       } catch (e) {
-        participants = [];
+        state = { g: [], b: [] };
       }
     }
 
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(participants));
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function fmt(val) {
@@ -623,71 +837,6 @@
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       }) + " €";
-    }
-
-    function getTotalShares() {
-      const simVal = parseInt(document.getElementById("sim-count").value, 10);
-      if (!isNaN(simVal) && simVal > 0 && participants.length === 0) {
-        return simVal;
-      }
-      return participants.reduce((sum, p) => sum + (p.shares || 1), 0);
-    }
-
-    function render() {
-      const simInput = document.getElementById("sim-count");
-      const simVal = parseInt(simInput.value, 10);
-      const listShares = participants.reduce((sum, p) => sum + (p.shares || 1), 0);
-      const activeShares = listShares > 0 ? listShares : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
-
-      document.getElementById("total-cost").textContent = fmt(TOTAL_COST);
-      document.getElementById("total-shares").textContent = activeShares;
-
-      const perPerson = activeShares > 0 ? TOTAL_COST / activeShares : 0;
-      const shareGiuseppe = activeShares > 0 ? GIFT_GIUSEPPE / activeShares : 0;
-      const shareBernardino = activeShares > 0 ? GIFT_BERNARDINO / activeShares : 0;
-
-      document.getElementById("per-person").textContent = fmt(perPerson);
-      document.getElementById("share-giuseppe").textContent = activeShares > 0 ? fmt(shareGiuseppe) + " / quota" : "— / persona";
-      document.getElementById("share-bernardino").textContent = activeShares > 0 ? fmt(shareBernardino) + " / quota" : "— / persona";
-
-      const collected = participants.reduce((sum, p) => sum + (p.paid ? perPerson * (p.shares || 1) : 0), 0);
-      const pct = TOTAL_COST > 0 ? Math.min(100, Math.round((collected / TOTAL_COST) * 100)) : 0;
-
-      document.getElementById("collected-amount").textContent = fmt(collected);
-      document.getElementById("progress-label").textContent = pct + "%";
-      document.getElementById("progress-fill").style.width = pct + "%";
-
-      const ul = document.getElementById("participants-list");
-      const empty = document.getElementById("empty-state");
-      ul.innerHTML = "";
-
-      if (participants.length === 0) {
-        empty.style.display = "block";
-        document.getElementById("sim-note").textContent = "(attiva: usa questo numero finché non aggiungi nomi)";
-      } else {
-        empty.style.display = "none";
-        document.getElementById("sim-note").textContent = "(disattivata perché stai usando la lista nomi)";
-        participants.forEach((p, idx) => {
-          const li = document.createElement("li");
-          li.className = "participant-item" + (p.paid ? " paid" : "");
-
-          const pTotal = perPerson * (p.shares || 1);
-          li.innerHTML = `
-            <div class="p-info">
-              <span class="p-name">${escapeHtml(p.name)}</span>
-              ${p.shares > 1 ? `<span class="p-shares">${p.shares} quote</span>` : ""}
-            </div>
-            <div class="p-actions">
-              <span class="p-amount">${fmt(pTotal)}</span>
-              <button class="toggle-paid ${p.paid ? "is-paid" : ""}" data-idx="${idx}">
-                ${p.paid ? "✓ Pagato" : "Da pagare"}
-              </button>
-              <button class="btn-del" data-del="${idx}" title="Rimuovi">✕</button>
-            </div>
-          `;
-          ul.appendChild(li);
-        });
-      }
     }
 
     function escapeHtml(str) {
@@ -703,90 +852,165 @@
       setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    document.getElementById("add-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById("p-name");
-      const sharesInput = document.getElementById("p-shares");
-      const name = nameInput.value.trim();
-      const shares = Math.max(1, parseInt(sharesInput.value, 10) || 1);
-      if (!name) return;
+    function renderEstimateTable() {
+      const tbody = document.getElementById("estimate-tbody");
+      const counts = [5, 8, 10, 12, 15, 18, 20, 25, 30];
+      tbody.innerHTML = counts.map(n => `
+        <tr>
+          <td><strong>${n} persone</strong></td>
+          <td class="col-giuseppe">${fmt(gifts.g.cost / n)}</td>
+          <td class="col-bernardino">${fmt(gifts.b.cost / n)}</td>
+          <td class="col-tot">${fmt((gifts.g.cost + gifts.b.cost) / n)}</td>
+        </tr>
+      `).join("");
+    }
 
-      participants.push({ name, shares, paid: false });
-      nameInput.value = "";
-      sharesInput.value = "1";
-      saveData();
-      render();
-    });
+    function renderGift(key) {
+      const cfg = gifts[key];
+      const p = cfg.prefix;
+      const list = state[key];
 
-    document.getElementById("sim-count").addEventListener("input", render);
-
-    document.getElementById("participants-list").addEventListener("click", (e) => {
-      const toggleBtn = e.target.closest("[data-idx]");
-      if (toggleBtn) {
-        const idx = parseInt(toggleBtn.getAttribute("data-idx"), 10);
-        participants[idx].paid = !participants[idx].paid;
-        saveData();
-        render();
-        return;
-      }
-      const delBtn = e.target.closest("[data-del]");
-      if (delBtn) {
-        const idx = parseInt(delBtn.getAttribute("data-del"), 10);
-        participants.splice(idx, 1);
-        saveData();
-        render();
-      }
-    });
-
-    document.getElementById("btn-reset").addEventListener("click", () => {
-      if (participants.length === 0) return;
-      if (confirm("Vuoi rimuovere tutti i partecipanti dalla lista?")) {
-        participants = [];
-        saveData();
-        render();
-      }
-    });
-
-    document.getElementById("btn-copy").addEventListener("click", () => {
-      const listShares = participants.reduce((sum, p) => sum + (p.shares || 1), 0);
-      const simVal = parseInt(document.getElementById("sim-count").value, 10);
+      const simVal = parseInt(document.getElementById(`${p}-sim`).value, 10);
+      const listShares = list.reduce((sum, item) => sum + (item.shares || 1), 0);
       const activeShares = listShares > 0 ? listShares : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
 
-      if (activeShares === 0) {
-        showToast("Aggiungi prima almeno un partecipante!");
-        return;
-      }
+      const perPerson = activeShares > 0 ? cfg.cost / activeShares : 0;
+      const collected = list.reduce((sum, item) => sum + (item.paid ? perPerson * (item.shares || 1) : 0), 0);
+      const pct = cfg.cost > 0 ? Math.min(100, Math.round((collected / cfg.cost) * 100)) : 0;
 
-      const perPerson = TOTAL_COST / activeShares;
-      const gShare = GIFT_GIUSEPPE / activeShares;
-      const bShare = GIFT_BERNARDINO / activeShares;
+      document.getElementById(`${p}-shares`).textContent = activeShares;
+      document.getElementById(`${p}-per-person`).textContent = fmt(perPerson);
+      document.getElementById(`${p}-collected`).textContent = fmt(collected);
+      document.getElementById(`${p}-pct`).textContent = pct + "%";
+      document.getElementById(`${p}-fill`).style.width = pct + "%";
 
-      let text = `🎁 *Aggiornamento Raccolta Regali*\n`;
-      text += `• Giuseppe Spera (Bambu Lab P2S): ${fmt(GIFT_GIUSEPPE)} (${fmt(gShare)} / quota)\n`;
-      text += `• Bernardino (Meta Quest 3): ${fmt(GIFT_BERNARDINO)} (${fmt(bShare)} / quota)\n`;
-      text += `━━━━━━━━━━━━━━━━\n`;
-      text += `Totale: *${fmt(TOTAL_COST)}*\n`;
-      text += `Quote totali: *${activeShares}*\n`;
-      text += `💰 *Quota a testa: ${fmt(perPerson)}*\n`;
+      const ul = document.getElementById(`${p}-list`);
+      const empty = document.getElementById(`${p}-empty`);
+      ul.innerHTML = "";
 
-      if (participants.length > 0) {
-        text += `\n*Lista partecipanti:*\n`;
-        participants.forEach(p => {
-          const status = p.paid ? "✅ Pagato" : "⏳ Da pagare";
-          const q = p.shares > 1 ? ` (${p.shares} quote - ${fmt(perPerson * p.shares)})` : "";
-          text += `• ${p.name}${q} — ${status}\n`;
+      if (list.length === 0) {
+        empty.style.display = "block";
+      } else {
+        empty.style.display = "none";
+        list.forEach((item, idx) => {
+          const li = document.createElement("li");
+          li.className = "participant-item" + (item.paid ? " paid" : "");
+          const amount = perPerson * (item.shares || 1);
+          li.innerHTML = `
+            <div class="p-info">
+              <span class="p-name">${escapeHtml(item.name)}</span>
+              ${item.shares > 1 ? `<span class="p-shares">${item.shares} quote</span>` : ""}
+            </div>
+            <div class="p-actions">
+              <span class="p-amount">${fmt(amount)}</span>
+              <button class="toggle-paid ${item.paid ? "is-paid" : ""}" data-key="${key}" data-idx="${idx}">
+                ${item.paid ? "✓ Pagato" : "Da pagare"}
+              </button>
+              <button class="btn-del" data-key="${key}" data-del="${idx}" title="Rimuovi">✕</button>
+            </div>
+          `;
+          ul.appendChild(li);
         });
       }
+    }
 
-      navigator.clipboard.writeText(text).then(() => {
-        showToast("Riepilogo copiato per WhatsApp!");
+    function bindGift(key) {
+      const cfg = gifts[key];
+      const p = cfg.prefix;
+
+      document.getElementById(`${p}-form`).addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById(`${p}-name`);
+        const qtyInput = document.getElementById(`${p}-qty`);
+        const name = nameInput.value.trim();
+        const shares = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        if (!name) return;
+
+        state[key].push({ name, shares, paid: false });
+        nameInput.value = "";
+        qtyInput.value = "1";
+        saveState();
+        renderGift(key);
+      });
+
+      document.getElementById(`${p}-sim`).addEventListener("input", () => renderGift(key));
+
+      document.getElementById(`${p}-list`).addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-idx]");
+        if (toggleBtn) {
+          const idx = parseInt(toggleBtn.getAttribute("data-idx"), 10);
+          state[key][idx].paid = !state[key][idx].paid;
+          saveState();
+          renderGift(key);
+          return;
+        }
+        const delBtn = e.target.closest("[data-del]");
+        if (delBtn) {
+          const idx = parseInt(delBtn.getAttribute("data-del"), 10);
+          state[key].splice(idx, 1);
+          saveState();
+          renderGift(key);
+        }
+      });
+
+      document.getElementById(`${p}-reset`).addEventListener("click", () => {
+        if (state[key].length === 0) return;
+        if (confirm(`Vuoi svuotare la lista per ${cfg.person}?`)) {
+          state[key] = [];
+          saveState();
+          renderGift(key);
+        }
+      });
+
+      document.getElementById(`${p}-copy`).addEventListener("click", () => {
+        const list = state[key];
+        const simVal = parseInt(document.getElementById(`${p}-sim`).value, 10);
+        const listShares = list.reduce((sum, item) => sum + (item.shares || 1), 0);
+        const activeShares = listShares > 0 ? listShares : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
+
+        if (activeShares === 0) {
+          showToast("Aggiungi prima almeno un partecipante o un numero!");
+          return;
+        }
+
+        const perPerson = cfg.cost / activeShares;
+        let text = `🎁 *Regalo per ${cfg.person}* (${cfg.title})\n`;
+        text += `Totale: *${fmt(cfg.cost)}*\n`;
+        text += `Quote totali: *${activeShares}*\n`;
+        text += `💰 *Quota a testa: ${fmt(perPerson)}*\n`;
+        text += `💳 PayPal: loiaconogiuseppe@outlook.com\n`;
+
+        if (list.length > 0) {
+          text += `\n*Partecipanti:*\n`;
+          list.forEach(item => {
+            const status = item.paid ? "✅ Pagato" : "⏳ Da pagare";
+            const q = item.shares > 1 ? ` (${item.shares} quote - ${fmt(perPerson * item.shares)})` : "";
+            text += `• ${item.name}${q} — ${status}\n`;
+          });
+        }
+
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`Riepilogo per ${cfg.person} copiato!`);
+        }).catch(() => {
+          showToast("Impossibile copiare automaticamente.");
+        });
+      });
+    }
+
+    document.getElementById("btn-copy-paypal").addEventListener("click", () => {
+      navigator.clipboard.writeText("loiaconogiuseppe@outlook.com").then(() => {
+        showToast("Email PayPal copiata!");
       }).catch(() => {
         showToast("Impossibile copiare automaticamente.");
       });
     });
 
-    loadData();
-    render();
+    loadState();
+    renderEstimateTable();
+    bindGift("g");
+    bindGift("b");
+    renderGift("g");
+    renderGift("b");
   </script>
 </body>
 </html>
