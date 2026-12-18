@@ -43,6 +43,21 @@
     header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
     header p { color: var(--muted); font-size: 0.98rem; }
 
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--muted);
+    }
+    .sync-status.online { background: var(--success-bg); color: var(--success); }
+    .sync-status.error { background: var(--danger-bg); color: var(--danger); }
+
     .gifts-layout {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -218,6 +233,7 @@
     <header>
       <h1>🎁 Raccolta Regali</h1>
       <p>Stato aggiornato e calcolo quote per <strong>Giuseppe Spera</strong> e <strong>Bernardino</strong></p>
+      <div class="sync-status" id="sync-status">⏳ Connessione in corso...</div>
     </header>
 
     <main class="gifts-layout">
@@ -338,33 +354,30 @@
     </section>
 
     <footer>
-      Pagina in sola lettura: le modifiche alla lista vengono gestite solo dall'organizzatore.
+      Dati sincronizzati in tempo reale: le modifiche vengono gestite solo dall'organizzatore.
     </footer>
   </div>
 
   <!-- Barra Admin in basso a destra -->
   <div class="admin-bar">
-    <button class="admin-toggle-btn admin-only" id="btn-export-json" style="background:#16a34a;">💾 Copia dati per GitHub</button>
     <button class="admin-toggle-btn" id="btn-admin-toggle">🔒 Area Admin</button>
   </div>
 
-  <div class="toast" id="toast">Copiato!</div>
+  <div class="toast" id="toast">Aggiornato!</div>
 
   <script>
     // ============================================================
-    // 1. IMPOSTA QUI IL TUO PIN ADMIN
+    // 1. URL DEL TUO FIREBASE REALTIME DATABASE (già configurato)
+    // ============================================================
+    const FIREBASE_URL = "https://raccolta-regali-default-rtdb.europe-west1.firebasedatabase.app";
+
+    // ============================================================
+    // 2. IMPOSTA QUI IL TUO PIN ADMIN
     // ============================================================
     const ADMIN_PIN = "1234";
 
-    // ============================================================
-    // 2. DATI UFFICIALI VISIBILI A TUTTI
-    //    customAmount: null = quota divisa automaticamente sul rimanente
-    //    customAmount: 50   = cifra personalizzata fissata a 50 €
-    // ============================================================
-    const DATI_UFFICIALI = {
-      g: [],
-      b: []
-    };
+    const DB_ENDPOINT = FIREBASE_URL.replace(/\/+$/, "") + "/regali.json";
+    const isConfigured = FIREBASE_URL.startsWith("https://");
 
     const gifts = {
       g: { title: "Bambu Lab P2S", person: "Giuseppe Spera", cost: 639, prefix: "g" },
@@ -372,7 +385,13 @@
     };
 
     let isAdmin = false;
-    let state = JSON.parse(JSON.stringify(DATI_UFFICIALI));
+    let state = { g: [], b: [] };
+
+    function setSyncStatus(text, type) {
+      const el = document.getElementById("sync-status");
+      el.textContent = text;
+      el.className = "sync-status" + (type ? " " + type : "");
+    }
 
     function fmt(val) {
       return val.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
@@ -389,7 +408,52 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    // Calcola la quota automatica sul rimanente dopo aver sottratto chi mette una cifra personalizzata
+    function normalizeData(data) {
+      if (!data || typeof data !== "object") return { g: [], b: [] };
+      const g = Array.isArray(data.g) ? data.g : (data.g ? Object.values(data.g) : []);
+      const b = Array.isArray(data.b) ? data.b : (data.b ? Object.values(data.b) : []);
+      return { g: g.filter(Boolean), b: b.filter(Boolean) };
+    }
+
+    async function loadFromCloud() {
+      if (!isConfigured) {
+        setSyncStatus("⚠️ Configura FIREBASE_URL nel file index.html", "error");
+        return;
+      }
+      try {
+        const res = await fetch(DB_ENDPOINT + "?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        state = normalizeData(data);
+        setSyncStatus("🟢 Live — aggiornato per tutti", "online");
+        renderGift("g");
+        renderGift("b");
+      } catch (err) {
+        setSyncStatus("🔴 Errore di connessione al database", "error");
+      }
+    }
+
+    async function saveToCloud() {
+      if (!isConfigured) {
+        showToast("Configura prima FIREBASE_URL in index.html!");
+        return;
+      }
+      setSyncStatus("⏳ Salvataggio online...", "");
+      try {
+        const res = await fetch(DB_ENDPOINT, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setSyncStatus("🟢 Live — aggiornato per tutti", "online");
+        showToast("Salvato online per tutti!");
+      } catch (err) {
+        setSyncStatus("🔴 Errore durante il salvataggio", "error");
+        showToast("Errore salvataggio: controlla le regole Firebase");
+      }
+    }
+
     function calcAutoShare(cost, list, simVal) {
       if (list.length === 0) {
         return (!isNaN(simVal) && simVal > 0) ? cost / simVal : 0;
@@ -458,7 +522,7 @@
       const cfg = gifts[key];
       const p = cfg.prefix;
 
-      document.getElementById(`${p}-form`).addEventListener("submit", (e) => {
+      document.getElementById(`${p}-form`).addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!isAdmin) return;
         const nameInput = document.getElementById(`${p}-name`);
@@ -474,11 +538,12 @@
         nameInput.value = "";
         customInput.value = "";
         renderGift(key);
+        await saveToCloud();
       });
 
       document.getElementById(`${p}-sim`).addEventListener("input", () => renderGift(key));
 
-      document.getElementById(`${p}-list`).addEventListener("click", (e) => {
+      document.getElementById(`${p}-list`).addEventListener("click", async (e) => {
         if (!isAdmin) return;
         const editAmt = e.target.closest("[data-edit]");
         if (editAmt) {
@@ -495,6 +560,7 @@
             if (!isNaN(val) && val >= 0) item.customAmount = Math.round(val * 100) / 100;
           }
           renderGift(key);
+          await saveToCloud();
           return;
         }
         const toggleBtn = e.target.closest("[data-idx]");
@@ -502,6 +568,7 @@
           const idx = parseInt(toggleBtn.getAttribute("data-idx"), 10);
           state[key][idx].paid = !state[key][idx].paid;
           renderGift(key);
+          await saveToCloud();
           return;
         }
         const delBtn = e.target.closest("[data-del]");
@@ -509,14 +576,16 @@
           const idx = parseInt(delBtn.getAttribute("data-del"), 10);
           state[key].splice(idx, 1);
           renderGift(key);
+          await saveToCloud();
         }
       });
 
-      document.getElementById(`${p}-reset`).addEventListener("click", () => {
+      document.getElementById(`${p}-reset`).addEventListener("click", async () => {
         if (!isAdmin || state[key].length === 0) return;
         if (confirm(`Vuoi svuotare la lista per ${cfg.person}?`)) {
           state[key] = [];
           renderGift(key);
+          await saveToCloud();
         }
       });
 
@@ -559,21 +628,18 @@
       }
     });
 
-    document.getElementById("btn-export-json").addEventListener("click", () => {
-      const snippet = `const DATI_UFFICIALI = ${JSON.stringify(state, null, 2)};`;
-      navigator.clipboard.writeText(snippet).then(() => {
-        showToast("Copiato! Incollalo al posto di DATI_UFFICIALI in index.html");
-      });
-    });
-
     document.getElementById("btn-copy-paypal").addEventListener("click", () => {
       navigator.clipboard.writeText("loiaconogiuseppe@outlook.com").then(() => showToast("Email PayPal copiata!"));
     });
 
     bindGift("g");
     bindGift("b");
-    renderGift("g");
-    renderGift("b");
+    loadFromCloud();
+
+    // Aggiornamento automatico ogni 20 secondi per chi sta guardando la pagina
+    setInterval(() => {
+      if (!isAdmin) loadFromCloud();
+    }, 20000);
   </script>
 </body>
 </html>
