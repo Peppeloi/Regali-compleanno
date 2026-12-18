@@ -34,7 +34,7 @@
       color: var(--text);
       line-height: 1.5;
       padding: 16px;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
     }
 
     .container { max-width: 1120px; margin: 0 auto; }
@@ -100,7 +100,7 @@
     .stat-box.highlight-blue { background: #eff6ff; border-color: #bfdbfe; }
     .stat-box.highlight-purple { background: #f5f3ff; border-color: #ddd6fe; }
     .stat-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
-    .stat-value { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+    .stat-value { font-size: 1.05rem; font-weight: 800; color: var(--text); }
     .stat-box.highlight-blue .stat-value { color: var(--primary); }
     .stat-box.highlight-purple .stat-value { color: var(--purple); }
 
@@ -120,13 +120,11 @@
     /* Controlli visibili SOLO in modalità admin */
     .admin-only { display: none; }
     body.is-admin .admin-only { display: flex; }
-    body.is-admin .admin-only-block { display: block; }
-    .admin-only-block { display: none; }
 
-    .add-form { gap: 8px; }
-    .add-form input[type="text"] { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.94rem; outline: none; }
+    .add-form { flex-wrap: wrap; gap: 8px; }
+    .add-form input[type="text"] { flex: 1 1 160px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.94rem; outline: none; }
     .add-form input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-    .add-form input[type="number"] { width: 62px; padding: 10px 6px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.94rem; text-align: center; outline: none; }
+    .add-form input[type="number"] { width: 112px; padding: 10px 8px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; text-align: center; outline: none; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -152,9 +150,10 @@
     .participant-item.paid { background: #f0fdf4; border-color: #bbf7d0; }
     .p-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
     .p-name { font-weight: 600; font-size: 0.95rem; word-break: break-word; }
-    .p-shares { font-size: 0.78rem; color: var(--muted); }
+    .p-tag { font-size: 0.74rem; color: var(--muted); }
     .p-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .p-amount { font-weight: 700; font-size: 0.92rem; }
+    body.is-admin .p-amount { cursor: pointer; text-decoration: underline dotted #94a3b8; }
 
     .badge-status {
       padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
@@ -170,22 +169,6 @@
       text-align: center; padding: 18px 12px; color: var(--muted); font-size: 0.88rem;
       background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 10px;
     }
-
-    .estimate-card {
-      background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
-      border: 1px solid var(--border); padding: 22px; margin-bottom: 24px;
-    }
-    .estimate-card h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 4px; }
-    .estimate-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--border); }
-    th { background: var(--surface-alt); font-weight: 700; color: var(--text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #f8fafc; }
-    .col-giuseppe { color: var(--primary); font-weight: 700; }
-    .col-bernardino { color: var(--purple); font-weight: 700; }
-    .col-tot { font-weight: 800; color: var(--text); }
 
     .paypal-card {
       background: linear-gradient(135deg, var(--paypal-dark), var(--paypal));
@@ -259,8 +242,8 @@
           </div>
 
           <div class="stats-grid">
-            <div class="stat-box"><div class="stat-label">Quote</div><div class="stat-value" id="g-shares">0</div></div>
-            <div class="stat-box highlight-blue"><div class="stat-label">A testa</div><div class="stat-value" id="g-per-person">0,00 €</div></div>
+            <div class="stat-box"><div class="stat-label">Partecipanti</div><div class="stat-value" id="g-count">0</div></div>
+            <div class="stat-box highlight-blue"><div class="stat-label">Quota auto</div><div class="stat-value" id="g-per-person">0,00 €</div></div>
             <div class="stat-box"><div class="stat-label">Raccolti</div><div class="stat-value" id="g-collected">0,00 €</div></div>
           </div>
 
@@ -276,7 +259,7 @@
 
           <form class="add-form admin-only" id="g-form">
             <input type="text" id="g-name" placeholder="Nome partecipante..." required />
-            <input type="number" id="g-qty" min="1" max="20" value="1" title="Numero quote" />
+            <input type="number" id="g-custom" step="0.01" min="0" placeholder="€ (auto)" title="Lascia vuoto per quota divisa automaticamente, oppure scrivi una cifra personalizzata" />
             <button type="submit" class="btn btn-blue">+ Aggiungi</button>
           </form>
 
@@ -294,7 +277,6 @@
       <section class="gift-column" id="card-bernardino">
         <div class="gift-img-wrap">
           <span class="gift-badge">Per Bernardino</span>
-          <!-- Se carichi quest3.jpg su GitHub verrà usata subito; altrimenti prova il fallback online -->
           <img
             src="quest3.jpg"
             alt="Meta Quest 3"
@@ -312,8 +294,8 @@
           </div>
 
           <div class="stats-grid">
-            <div class="stat-box"><div class="stat-label">Quote</div><div class="stat-value" id="b-shares">0</div></div>
-            <div class="stat-box highlight-purple"><div class="stat-label">A testa</div><div class="stat-value" id="b-per-person">0,00 €</div></div>
+            <div class="stat-box"><div class="stat-label">Partecipanti</div><div class="stat-value" id="b-count">0</div></div>
+            <div class="stat-box highlight-purple"><div class="stat-label">Quota auto</div><div class="stat-value" id="b-per-person">0,00 €</div></div>
             <div class="stat-box"><div class="stat-label">Raccolti</div><div class="stat-value" id="b-collected">0,00 €</div></div>
           </div>
 
@@ -329,7 +311,7 @@
 
           <form class="add-form admin-only" id="b-form">
             <input type="text" id="b-name" placeholder="Nome partecipante..." required />
-            <input type="number" id="b-qty" min="1" max="20" value="1" title="Numero quote" />
+            <input type="number" id="b-custom" step="0.01" min="0" placeholder="€ (auto)" title="Lascia vuoto per quota divisa automaticamente, oppure scrivi una cifra personalizzata" />
             <button type="submit" class="btn btn-purple">+ Aggiungi</button>
           </form>
 
@@ -343,25 +325,6 @@
         </div>
       </section>
     </main>
-
-    <!-- Tabella stima quote -->
-    <section class="estimate-card">
-      <h2>📊 Stima quote a testa per numero di persone</h2>
-      <p>Tabella rapida per vedere quanto verrebbe a testa per ciascun regalo (o per entrambi insieme) in base a quanti partecipano.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Partecipanti</th>
-              <th>Giuseppe Spera (639 €)</th>
-              <th>Bernardino (619 €)</th>
-              <th>Entrambi (1.258 €)</th>
-            </tr>
-          </thead>
-          <tbody id="estimate-tbody"></tbody>
-        </table>
-      </div>
-    </section>
 
     <!-- Sezione PayPal -->
     <section class="paypal-card">
@@ -389,23 +352,18 @@
 
   <script>
     // ============================================================
-    // 1. IMPOSTA QUI IL TUO PIN ADMIN (cambialo con quello che vuoi)
+    // 1. IMPOSTA QUI IL TUO PIN ADMIN
     // ============================================================
     const ADMIN_PIN = "1234";
 
     // ============================================================
     // 2. DATI UFFICIALI VISIBILI A TUTTI
-    //    Per aggiornare la pagina per tutti:
-    //    entra in Area Admin -> modifica -> premi "Copia dati per GitHub"
-    //    e incolla qui sotto sostituendo DATI_UFFICIALI.
+    //    customAmount: null = quota divisa automaticamente sul rimanente
+    //    customAmount: 50   = cifra personalizzata fissata a 50 €
     // ============================================================
     const DATI_UFFICIALI = {
-      g: [
-        // Esempio: { "name": "Marco Rossi", "shares": 1, "paid": true }
-      ],
-      b: [
-        // Esempio: { "name": "Luca Bianchi", "shares": 1, "paid": false }
-      ]
+      g: [],
+      b: []
     };
 
     const gifts = {
@@ -428,20 +386,18 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2500);
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function renderEstimateTable() {
-      const tbody = document.getElementById("estimate-tbody");
-      const counts = [5, 8, 10, 12, 15, 18, 20, 25, 30];
-      tbody.innerHTML = counts.map(n => `
-        <tr>
-          <td><strong>${n} persone</strong></td>
-          <td class="col-giuseppe">${fmt(gifts.g.cost / n)}</td>
-          <td class="col-bernardino">${fmt(gifts.b.cost / n)}</td>
-          <td class="col-tot">${fmt((gifts.g.cost + gifts.b.cost) / n)}</td>
-        </tr>
-      `).join("");
+    // Calcola la quota automatica sul rimanente dopo aver sottratto chi mette una cifra personalizzata
+    function calcAutoShare(cost, list, simVal) {
+      if (list.length === 0) {
+        return (!isNaN(simVal) && simVal > 0) ? cost / simVal : 0;
+      }
+      const fixedSum = list.reduce((s, item) => s + (typeof item.customAmount === "number" ? item.customAmount : 0), 0);
+      const autoCount = list.filter(item => typeof item.customAmount !== "number").length;
+      if (autoCount === 0) return 0;
+      return Math.max(0, (cost - fixedSum) / autoCount);
     }
 
     function renderGift(key) {
@@ -450,15 +406,19 @@
       const list = state[key];
 
       const simVal = parseInt(document.getElementById(`${p}-sim`).value, 10);
-      const listShares = list.reduce((sum, item) => sum + (item.shares || 1), 0);
-      const activeShares = listShares > 0 ? listShares : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
+      const displayCount = list.length > 0 ? list.length : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
+      const autoShare = calcAutoShare(cfg.cost, list, simVal);
 
-      const perPerson = activeShares > 0 ? cfg.cost / activeShares : 0;
-      const collected = list.reduce((sum, item) => sum + (item.paid ? perPerson * (item.shares || 1) : 0), 0);
+      const collected = list.reduce((sum, item) => {
+        if (!item.paid) return sum;
+        const amt = typeof item.customAmount === "number" ? item.customAmount : autoShare;
+        return sum + amt;
+      }, 0);
+
       const pct = cfg.cost > 0 ? Math.min(100, Math.round((collected / cfg.cost) * 100)) : 0;
 
-      document.getElementById(`${p}-shares`).textContent = activeShares;
-      document.getElementById(`${p}-per-person`).textContent = fmt(perPerson);
+      document.getElementById(`${p}-count`).textContent = displayCount;
+      document.getElementById(`${p}-per-person`).textContent = fmt(autoShare);
       document.getElementById(`${p}-collected`).textContent = fmt(collected);
       document.getElementById(`${p}-pct`).textContent = pct + "%";
       document.getElementById(`${p}-fill`).style.width = pct + "%";
@@ -472,16 +432,17 @@
       } else {
         empty.style.display = "none";
         list.forEach((item, idx) => {
+          const isCustom = typeof item.customAmount === "number";
+          const amount = isCustom ? item.customAmount : autoShare;
           const li = document.createElement("li");
           li.className = "participant-item" + (item.paid ? " paid" : "");
-          const amount = perPerson * (item.shares || 1);
           li.innerHTML = `
             <div class="p-info">
               <span class="p-name">${escapeHtml(item.name)}</span>
-              ${item.shares > 1 ? `<span class="p-shares">${item.shares} quote</span>` : ""}
+              ${isCustom ? `<span class="p-tag">Cifra personalizzata</span>` : ""}
             </div>
             <div class="p-actions">
-              <span class="p-amount">${fmt(amount)}</span>
+              <span class="p-amount" data-key="${key}" data-edit="${idx}" title="Clicca in Area Admin per modificare la cifra">${fmt(amount)}</span>
               <span class="badge-status ${item.paid ? "is-paid" : ""}" data-key="${key}" data-idx="${idx}">
                 ${item.paid ? "✓ Pagato" : "Da pagare"}
               </span>
@@ -501,14 +462,17 @@
         e.preventDefault();
         if (!isAdmin) return;
         const nameInput = document.getElementById(`${p}-name`);
-        const qtyInput = document.getElementById(`${p}-qty`);
+        const customInput = document.getElementById(`${p}-custom`);
         const name = nameInput.value.trim();
-        const shares = Math.max(1, parseInt(qtyInput.value, 10) || 1);
         if (!name) return;
 
-        state[key].push({ name, shares, paid: false });
+        const rawCustom = customInput.value.trim();
+        const customVal = rawCustom !== "" ? parseFloat(rawCustom.replace(",", ".")) : NaN;
+        const customAmount = (!isNaN(customVal) && customVal >= 0) ? Math.round(customVal * 100) / 100 : null;
+
+        state[key].push({ name, customAmount, paid: false });
         nameInput.value = "";
-        qtyInput.value = "1";
+        customInput.value = "";
         renderGift(key);
       });
 
@@ -516,6 +480,23 @@
 
       document.getElementById(`${p}-list`).addEventListener("click", (e) => {
         if (!isAdmin) return;
+        const editAmt = e.target.closest("[data-edit]");
+        if (editAmt) {
+          const idx = parseInt(editAmt.getAttribute("data-edit"), 10);
+          const item = state[key][idx];
+          const current = typeof item.customAmount === "number" ? String(item.customAmount) : "";
+          const ans = prompt(`Cifra personalizzata per ${item.name} (lascia vuoto per quota divisa automaticamente):`, current);
+          if (ans === null) return;
+          const trimmed = ans.trim();
+          if (trimmed === "") {
+            item.customAmount = null;
+          } else {
+            const val = parseFloat(trimmed.replace(",", "."));
+            if (!isNaN(val) && val >= 0) item.customAmount = Math.round(val * 100) / 100;
+          }
+          renderGift(key);
+          return;
+        }
         const toggleBtn = e.target.closest("[data-idx]");
         if (toggleBtn) {
           const idx = parseInt(toggleBtn.getAttribute("data-idx"), 10);
@@ -542,18 +523,17 @@
       document.getElementById(`${p}-copy`).addEventListener("click", () => {
         const list = state[key];
         const simVal = parseInt(document.getElementById(`${p}-sim`).value, 10);
-        const listShares = list.reduce((sum, item) => sum + (item.shares || 1), 0);
-        const activeShares = listShares > 0 ? listShares : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
-        if (activeShares === 0) { showToast("Inserisci prima un numero di persone!"); return; }
+        const displayCount = list.length > 0 ? list.length : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
+        if (displayCount === 0) { showToast("Inserisci prima un numero di persone!"); return; }
 
-        const perPerson = cfg.cost / activeShares;
-        let text = `🎁 *Regalo per ${cfg.person}* (${cfg.title})\nTotale: *${fmt(cfg.cost)}*\nQuote totali: *${activeShares}*\n💰 *Quota a testa: ${fmt(perPerson)}*\n💳 PayPal: loiaconogiuseppe@outlook.com\n`;
+        const autoShare = calcAutoShare(cfg.cost, list, simVal);
+        let text = `🎁 *Regalo per ${cfg.person}* (${cfg.title})\nTotale: *${fmt(cfg.cost)}*\nPartecipanti: *${displayCount}*\n💰 *Quota auto: ${fmt(autoShare)}*\n💳 PayPal: loiaconogiuseppe@outlook.com\n`;
         if (list.length > 0) {
           text += `\n*Partecipanti:*\n`;
           list.forEach(item => {
+            const amt = typeof item.customAmount === "number" ? item.customAmount : autoShare;
             const status = item.paid ? "✅ Pagato" : "⏳ Da pagare";
-            const q = item.shares > 1 ? ` (${item.shares} quote - ${fmt(perPerson * item.shares)})` : "";
-            text += `• ${item.name}${q} — ${status}\n`;
+            text += `• ${item.name}: ${fmt(amt)} — ${status}\n`;
           });
         }
         navigator.clipboard.writeText(text).then(() => showToast(`Riepilogo per ${cfg.person} copiato!`));
@@ -590,7 +570,6 @@
       navigator.clipboard.writeText("loiaconogiuseppe@outlook.com").then(() => showToast("Email PayPal copiata!"));
     });
 
-    renderEstimateTable();
     bindGift("g");
     bindGift("b");
     renderGift("g");
