@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raccolta Regali — Giuseppe &amp; Bernardino</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 12px 24px;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Gift Cards */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .gift-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gift-img-wrap {
+      width: 100%;
+      height: 220px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .gift-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gift-card:hover .gift-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .gift-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .gift-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .gift-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .gift-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .gift-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .gift-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .gift-share {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Summary Dashboard */
+    .summary-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box.highlight {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-box.highlight .stat-value {
+      color: var(--primary);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Controls & Participants */
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .add-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .add-form input[type="text"] {
+      flex: 1 1 220px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .add-form input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .add-form input[type="number"] {
+      width: 90px;
+      padding: 12px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-ghost:hover {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: var(--danger-bg);
+    }
+
+    .quick-sim {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .quick-sim input {
+      width: 72px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .participants-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .participant-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .participant-item.paid {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .p-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 180px;
+    }
+
+    .p-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .p-shares {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .p-amount {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-right: 6px;
+    }
+
+    .p-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-paid {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-paid.is-paid {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .btn-del {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .btn-del:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎁 Raccolta Regali</h1>
+      <p>Calcolo automatico delle quote in tempo reale per <strong>Giuseppe Spera</strong> e <strong>Bernardino</strong></p>
+    </header>
+
+    <!-- Cards Regali con foto reali -->
+    <section class="gifts-grid">
+      <article class="gift-card">
+        <div class="gift-img-wrap">
+          <span class="gift-badge">Per Giuseppe Spera</span>
+          <img
+            src="https://store.bblcdn.eu/s8/default/279d462307354af8bc2f6dc76be56678/P2S_Combo.jpg"
+            alt="Bambu Lab P2S"
+            onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;text-align:center;color:#64748b;padding:16px;&quot;><div style=&quot;font-size:2.5rem;&quot;>🖨️</div><strong>Bambu Lab P2S</strong></div>';"
+          />
+        </div>
+        <div class="gift-body">
+          <div class="gift-title">Bambu Lab P2S</div>
+          <div class="gift-subtitle">Regalo per Giuseppe Spera</div>
+          <div class="gift-price-row">
+            <span class="gift-price">639,00 €</span>
+            <span class="gift-share" id="share-giuseppe">— / persona</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="gift-card">
+        <div class="gift-img-wrap">
+          <span class="gift-badge">Per Bernardino</span>
+          <img
+            src="https://matts-digital.com/139-large_default/meta-quest-3-512-gb.jpg"
+            alt="Meta Quest 3"
+            onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;text-align:center;color:#64748b;padding:16px;&quot;><div style=&quot;font-size:2.5rem;&quot;>🥽</div><strong>Meta Quest 3</strong></div>';"
+          />
+        </div>
+        <div class="gift-body">
+          <div class="gift-title">Meta Quest 3</div>
+          <div class="gift-subtitle">Regalo per Bernardino</div>
+          <div class="gift-price-row">
+            <span class="gift-price">619,00 €</span>
+            <span class="gift-share" id="share-bernardino">— / persona</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Riepilogo Totali -->
+    <section class="summary-card">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Totale Regali</div>
+          <div class="stat-value" id="total-cost">1.258,00 €</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Quote Totali</div>
+          <div class="stat-value" id="total-shares">0</div>
+        </div>
+        <div class="stat-box highlight">
+          <div class="stat-label">Quota a Testa</div>
+          <div class="stat-value" id="per-person">0,00 €</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Raccolti Finora</div>
+          <div class="stat-value" id="collected-amount">0,00 €</div>
+        </div>
+      </div>
+
+      <div class="progress-header">
+        <span>Avanzamento pagamenti</span>
+        <span id="progress-label">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Gestione Partecipanti -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>👥 Partecipanti</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-whatsapp" id="btn-copy">📋 Copia riepilogo WhatsApp</button>
+          <button class="btn btn-ghost" id="btn-reset">Svuota lista</button>
+        </div>
+      </div>
+
+      <div class="quick-sim">
+        <span>⚡ <strong>Simulazione rapida:</strong> se non vuoi inserire i nomi, in quanti siete?</span>
+        <input type="number" id="sim-count" min="1" max="200" placeholder="Es. 10" />
+        <span id="sim-note">(lascia vuoto per usare la lista nomi qui sotto)</span>
+      </div>
+
+      <form class="add-form" id="add-form">
+        <input type="text" id="p-name" placeholder="Nome partecipante (es. Marco Rossi)" required />
+        <input type="number" id="p-shares" min="1" max="20" value="1" title="Numero di quote" />
+        <button type="submit" class="btn btn-primary">+ Aggiungi</button>
+      </form>
+
+      <ul class="participants-list" id="participants-list"></ul>
+      <div class="empty-state" id="empty-state">
+        Nessun partecipante inserito. Aggiungi i nomi qui sopra oppure usa la simulazione rapida per vedere la quota a testa.
+      </div>
+    </section>
+
+    <footer>
+      I dati vengono salvati automaticamente in locale su questo browser.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Riepilogo copiato!</div>
+
+  <script>
+    const GIFT_GIUSEPPE = 639;
+    const GIFT_BERNARDINO = 619;
+    const TOTAL_COST = GIFT_GIUSEPPE + GIFT_BERNARDINO;
+    const STORAGE_KEY = "raccolta_regali_giuseppe_bernardino_v1";
+
+    let participants = [];
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) participants = JSON.parse(saved);
+      } catch (e) {
+        participants = [];
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(participants));
+    }
+
+    function fmt(val) {
+      return val.toLocaleString("it-IT", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + " €";
+    }
+
+    function getTotalShares() {
+      const simVal = parseInt(document.getElementById("sim-count").value, 10);
+      if (!isNaN(simVal) && simVal > 0 && participants.length === 0) {
+        return simVal;
+      }
+      return participants.reduce((sum, p) => sum + (p.shares || 1), 0);
+    }
+
+    function render() {
+      const simInput = document.getElementById("sim-count");
+      const simVal = parseInt(simInput.value, 10);
+      const listShares = participants.reduce((sum, p) => sum + (p.shares || 1), 0);
+      const activeShares = listShares > 0 ? listShares : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
+
+      document.getElementById("total-cost").textContent = fmt(TOTAL_COST);
+      document.getElementById("total-shares").textContent = activeShares;
+
+      const perPerson = activeShares > 0 ? TOTAL_COST / activeShares : 0;
+      const shareGiuseppe = activeShares > 0 ? GIFT_GIUSEPPE / activeShares : 0;
+      const shareBernardino = activeShares > 0 ? GIFT_BERNARDINO / activeShares : 0;
+
+      document.getElementById("per-person").textContent = fmt(perPerson);
+      document.getElementById("share-giuseppe").textContent = activeShares > 0 ? fmt(shareGiuseppe) + " / quota" : "— / persona";
+      document.getElementById("share-bernardino").textContent = activeShares > 0 ? fmt(shareBernardino) + " / quota" : "— / persona";
+
+      const collected = participants.reduce((sum, p) => sum + (p.paid ? perPerson * (p.shares || 1) : 0), 0);
+      const pct = TOTAL_COST > 0 ? Math.min(100, Math.round((collected / TOTAL_COST) * 100)) : 0;
+
+      document.getElementById("collected-amount").textContent = fmt(collected);
+      document.getElementById("progress-label").textContent = pct + "%";
+      document.getElementById("progress-fill").style.width = pct + "%";
+
+      const ul = document.getElementById("participants-list");
+      const empty = document.getElementById("empty-state");
+      ul.innerHTML = "";
+
+      if (participants.length === 0) {
+        empty.style.display = "block";
+        document.getElementById("sim-note").textContent = "(attiva: usa questo numero finché non aggiungi nomi)";
+      } else {
+        empty.style.display = "none";
+        document.getElementById("sim-note").textContent = "(disattivata perché stai usando la lista nomi)";
+        participants.forEach((p, idx) => {
+          const li = document.createElement("li");
+          li.className = "participant-item" + (p.paid ? " paid" : "");
+
+          const pTotal = perPerson * (p.shares || 1);
+          li.innerHTML = `
+            <div class="p-info">
+              <span class="p-name">${escapeHtml(p.name)}</span>
+              ${p.shares > 1 ? `<span class="p-shares">${p.shares} quote</span>` : ""}
+            </div>
+            <div class="p-actions">
+              <span class="p-amount">${fmt(pTotal)}</span>
+              <button class="toggle-paid ${p.paid ? "is-paid" : ""}" data-idx="${idx}">
+                ${p.paid ? "✓ Pagato" : "Da pagare"}
+              </button>
+              <button class="btn-del" data-del="${idx}" title="Rimuovi">✕</button>
+            </div>
+          `;
+          ul.appendChild(li);
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    document.getElementById("add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("p-name");
+      const sharesInput = document.getElementById("p-shares");
+      const name = nameInput.value.trim();
+      const shares = Math.max(1, parseInt(sharesInput.value, 10) || 1);
+      if (!name) return;
+
+      participants.push({ name, shares, paid: false });
+      nameInput.value = "";
+      sharesInput.value = "1";
+      saveData();
+      render();
+    });
+
+    document.getElementById("sim-count").addEventListener("input", render);
+
+    document.getElementById("participants-list").addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("[data-idx]");
+      if (toggleBtn) {
+        const idx = parseInt(toggleBtn.getAttribute("data-idx"), 10);
+        participants[idx].paid = !participants[idx].paid;
+        saveData();
+        render();
+        return;
+      }
+      const delBtn = e.target.closest("[data-del]");
+      if (delBtn) {
+        const idx = parseInt(delBtn.getAttribute("data-del"), 10);
+        participants.splice(idx, 1);
+        saveData();
+        render();
+      }
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (participants.length === 0) return;
+      if (confirm("Vuoi rimuovere tutti i partecipanti dalla lista?")) {
+        participants = [];
+        saveData();
+        render();
+      }
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      const listShares = participants.reduce((sum, p) => sum + (p.shares || 1), 0);
+      const simVal = parseInt(document.getElementById("sim-count").value, 10);
+      const activeShares = listShares > 0 ? listShares : (!isNaN(simVal) && simVal > 0 ? simVal : 0);
+
+      if (activeShares === 0) {
+        showToast("Aggiungi prima almeno un partecipante!");
+        return;
+      }
+
+      const perPerson = TOTAL_COST / activeShares;
+      const gShare = GIFT_GIUSEPPE / activeShares;
+      const bShare = GIFT_BERNARDINO / activeShares;
+
+      let text = `🎁 *Aggiornamento Raccolta Regali*\n`;
+      text += `• Giuseppe Spera (Bambu Lab P2S): ${fmt(GIFT_GIUSEPPE)} (${fmt(gShare)} / quota)\n`;
+      text += `• Bernardino (Meta Quest 3): ${fmt(GIFT_BERNARDINO)} (${fmt(bShare)} / quota)\n`;
+      text += `━━━━━━━━━━━━━━━━\n`;
+      text += `Totale: *${fmt(TOTAL_COST)}*\n`;
+      text += `Quote totali: *${activeShares}*\n`;
+      text += `💰 *Quota a testa: ${fmt(perPerson)}*\n`;
+
+      if (participants.length > 0) {
+        text += `\n*Lista partecipanti:*\n`;
+        participants.forEach(p => {
+          const status = p.paid ? "✅ Pagato" : "⏳ Da pagare";
+          const q = p.shares > 1 ? ` (${p.shares} quote - ${fmt(perPerson * p.shares)})` : "";
+          text += `• ${p.name}${q} — ${status}\n`;
+        });
+      }
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Riepilogo copiato per WhatsApp!");
+      }).catch(() => {
+        showToast("Impossibile copiare automaticamente.");
+      });
+    });
+
+    loadData();
+    render();
+  </script>
+</body>
+</html>
